@@ -15,7 +15,7 @@
 - 📚 **Every concept covered**, one page per unit, in short chunks, with a clickable index at the top.
 - 🖼️ **Pictures it draws itself.** When the idea is a shape, its picture sits right beside the explanation. Now and then one moves, like the one above.
 - 🧮 **Formulas that render**, 💡 memory tricks, and quiz and flashcard toggles to test yourself as you go.
-- 🎨 **Pages that don't all look the same:** full width, each with its own emoji icon and cover.
+- 🎨 **Pages that don't all look the same:** full width, each with its own icon and cover.
 - 📋 **A last-night cheat sheet** with every formula, key term and rule in one place.
 - 🔁 **Notes that grow.** Later, ask it to add a topic or fix one part, and it updates the same notes.
 - <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f389/512.gif" width="20" alt="🎉"> **A little sticker** every time you finish a topic.
@@ -45,7 +45,7 @@ It finds the agents you have, like Claude Code, Codex or Cursor. You need Node.j
 
 - Add `-a` and the agent's name to choose it yourself, like `-a claude-code`.
 - Add `-g` to use the skill in all your projects, not just this one.
-- Claude Code 2.1.273 or later also loads a skill you uploaded on claude.ai, when you sign in with the same Claude account.
+- Claude Code 2.1.273 or later also loads a skill you uploaded on claude.ai, when you sign in with the same Claude account (not with an API key).
 
 </details>
 
@@ -77,4 +77,4 @@ It asks up to three quick things first (voice, study material, exam date), and y
 
 🔬 **The science, honestly:** only self-quizzing was tested as a way of studying with students who have ADHD. Every rule is graded, with its sources, in [the evidence file](EVIDENCE.md).
 
-Not medical advice. Stickers: [Noto Emoji](https://github.com/googlefonts/noto-emoji), CC BY 4.0.
+Not medical advice. Stickers: [Noto Emoji](https://github.com/googlefonts/noto-emoji), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
