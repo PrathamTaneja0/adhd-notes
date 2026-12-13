@@ -107,7 +107,7 @@ Each rule behind the notes is graded in [EVIDENCE.md](EVIDENCE.md), with its sou
 
 What the skill does and does not do, in plain words:
 
-- It **creates new pages**, as private pages, or under a page you name, where they get that page's sharing. It never changes who can see a page.
+- It **creates new pages**, as private pages or under a page you name. It never changes who can see a page.
 - It **changes a notes page only when you ask it to update that page**, or a page it made earlier in the same chat, and then it only adds content or fixes the part you name. When the page you point to is your notes' home page, this includes the pages listed on it that your request is about. It may also correct lines it wrote in the same chat.
 - It **never replaces a whole page**, and never deletes, moves, renames or shares one. If Notion warns that something would be removed, it stops and tells you.
 - It **searches your Notion only to find notes you named** for an update, and asks you before changing them. It reads no other page, apart from one you link as your study material.

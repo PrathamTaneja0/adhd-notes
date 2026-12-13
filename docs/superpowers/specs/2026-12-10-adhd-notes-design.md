@@ -644,7 +644,7 @@ The owner should check these. Each is marked **[call]** above.
 57. *(Rejected by the owner on 2026-12-13: "that would be overkill. if there would be syllabus, the user would provide it." Searches use topic words only, and the skill does not look up a syllabus or exam pattern. See the "final review fixes" block in 8.15.)*
 58. Only content addressed to the assistant, or asking it to act, counts as an injection; exam questions are study material; a line the skill cannot place is not acted on.
 59. The skill may read a page the student linked as their study material.
-60. Pages made under a page the student named take that page's sharing.
+60. Pages made under a page the student named take that page's sharing. The owner saw no need to warn students about it in the README (2026-12-13).
 61. The page linter reads inline code and a tag typed as text as text.
 62. The upload ZIP is built only from the skill files git tracks.
 63. The go-public check scans every commit for page ids and Notion addresses.
