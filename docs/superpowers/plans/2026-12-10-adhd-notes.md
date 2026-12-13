@@ -429,7 +429,7 @@ Expected: `FileNotFoundError` for `skills/adhd-notes/SKILL.md`.
      - Nothing from the student, their material or their notes goes anywhere except into the pages this skill creates or updates.
      ```
 
-     The SKILL.md safety bullets were amended on 2026-12-13 after the final review: calls 56 to 60, see the "final review fixes" block in spec 8.15. The live copy in `SKILL.md` is the current one.
+     The SKILL.md safety bullets were amended on 2026-12-13 after the final review: calls 56, 58, 59 and 60, see the "final review fixes" block in spec 8.15. The owner rejected call 57, so searches still use topic words only. The live copy in `SKILL.md` is the current one.
 
   8. `## Rules that always apply`: coverage wins over brevity; every example shows only what a student asked for; reply at the end with the page links, one line on coverage, the sources used for any lookup, and anything unsure.
   9. `## Reference files`: a linked list of every file in `references/` and `assets/` that exists so far, each with one line on when to read it.
