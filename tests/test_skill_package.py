@@ -7,6 +7,9 @@ from tests.page_lint import load_sticker_codes, DEFAULT_STICKER_CODES, MATH_BANN
 SKILL = Path("skills/adhd-notes")
 STICKER_PREFIX = "https://fonts.gstatic.com/s/e/notoemoji/latest/"
 ALLOWED_ADDRESSES = ("http://www.w3.org/2000/svg",)
+COVERS = {f"https://www.notion.so/images/page-cover/{n}.png" for n in (
+    "gradients_2", "gradients_3", "gradients_4", "gradients_5", "gradients_8",
+    "solid_red", "solid_yellow", "solid_blue", "solid_beige")}
 FIXTURE_IMAGE = "file-upload://00000000-0000-0000-0000-000000000000"
 
 KIT = SKILL / "assets/diagram-kit"
@@ -109,7 +112,7 @@ class TestSafety(unittest.TestCase):
     def test_only_the_sticker_address(self):
         for f, raw in self.texts():
             for url in re.findall(r"[a-z][a-z0-9+.-]*://[^\s)\"'<>]+", raw.decode("utf-8")):
-                ok = url.startswith(STICKER_PREFIX) or url in ALLOWED_ADDRESSES
+                ok = url.startswith(STICKER_PREFIX) or url in ALLOWED_ADDRESSES or url in COVERS
                 self.assertTrue(ok, f"{f.name}: {url}")
 
     def test_safety_boundaries_present(self):
@@ -195,11 +198,34 @@ class TestRound1Rules(unittest.TestCase):
         ("SKILL.md", "names no topic"),
         ("SKILL.md", "look these up rather than recall them"),
         ("SKILL.md", "that it is at the bottom of the list"),
+        ("SKILL.md", "full width"),
+        ("references/page-style.md", "only when"),
+        ("references/page-style.md", "calm, plain icon"),
+        ("references/diagrams.md", "no opening columns"),
     ]
 
     def test_round_1_rules_stay(self):
         for rel, phrase in self.PINNED:
             self.assertIn(phrase, (SKILL / rel).read_text(encoding="utf-8"), rel)
+
+class TestRound1Look(unittest.TestCase):
+    def test_cover_list_is_exact(self):
+        style = (SKILL / "references/page-style.md").read_text(encoding="utf-8")
+        found = set(re.findall(r"https://www\.notion\.so/images/page-cover/[\w.]+", style))
+        self.assertEqual(found, COVERS)
+
+    def test_picture_first_pattern(self):
+        style = (SKILL / "references/page-style.md").read_text(encoding="utf-8")
+        self.assertIn('<column ratio="55">', style)
+        self.assertIn('<column ratio="45">', style)
+
+    def test_moving_picture_snippet_is_finite(self):
+        d = (SKILL / "references/diagrams.md").read_text(encoding="utf-8")
+        snippet = d.split("## Moving pictures", 1)[1].split("\n## ", 1)[0]
+        counts = re.findall(r'repeatCount="(\w+)"', snippet)
+        self.assertTrue(counts and all(c.isdigit() and 1 <= int(c) <= 5 for c in counts))
+        self.assertIn('fill="freeze"', snippet)
+        self.assertNotRegex(snippet, r'repeatCount="indefinite"|<style|<script')
 
 class TestDiagramKit(unittest.TestCase):
     def test_all_patterns_exist_and_parse(self):
