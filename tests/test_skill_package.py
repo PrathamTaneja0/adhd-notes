@@ -259,29 +259,28 @@ class TestReadme(unittest.TestCase):
     def setUp(self):
         self.text = Path("README.md").read_text(encoding="utf-8")
 
-    def section(self, heading):
-        return self.text.split(heading, 1)[1].split("\n## ", 1)[0]
+    def test_short(self):
+        self.assertLessEqual(len(self.text.splitlines()), 80)
 
-    def test_science_section_cites_every_line(self):
-        bullets = [l for l in self.section("## The science").splitlines() if l.startswith("- ")]
-        self.assertGreaterEqual(len(bullets), 5)
-        for b in bullets:
-            self.assertRegex(b, r"\]\((EVIDENCE\.md#[\w-]+|https://doi\.org/[^)]+)\)", b)
+    def test_install_paths(self):
+        self.assertIn("npx skills add PrathamTaneja0/adhd-notes", self.text)
+        self.assertIn("releases/latest", self.text)
 
-    def test_safety_section_points_at_the_skill(self):
-        section = self.section("## Safety")
-        bullets = [l for l in section.splitlines() if l.startswith("- ")]
-        self.assertGreaterEqual(len(bullets), 5)
-        self.assertIn("skills/adhd-notes/SKILL.md", section)
+    def test_lively(self):
+        self.assertRegex(self.text, r"https://fonts\.gstatic\.com/s/e/notoemoji/latest/\w+/512\.gif")
+        self.assertIn("docs/readme/deadlock.svg", self.text)
+        self.assertTrue(Path("docs/readme/deadlock.svg").exists())
+
+    def test_one_science_line(self):
+        self.assertEqual(self.text.count("EVIDENCE.md"), 1)
+
+    def test_removed_sections(self):
+        for h in ["## Credits", "## Safety", "## The science", "## Works with"]:
+            self.assertNotIn(h, self.text)
 
     def test_no_banned_claims(self):
         for phrase in ["dopamine", "proven for adhd", "visual learner", "bionic"]:
             self.assertNotIn(phrase, self.text.lower())
-
-    def test_required_sections(self):
-        for h in ["## Install", "## Use", "## The science", "## Safety", "## Works with",
-                  "## Credits", "## Not medical advice"]:
-            self.assertIn(h, self.text)
 
 def load_builder():
     spec = importlib.util.spec_from_file_location("build_upload_zip", "tools/build_upload_zip.py")
