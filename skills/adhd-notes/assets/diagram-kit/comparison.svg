@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 236" width="640" height="236" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Two-column comparison: two things side by side, one point per row. Labels replace the capitals; every label is also in the page text or a table. -->
+  <!-- Row i on the left and row i on the right compare the same point, so they sit at the same height. -->
+
+  <!-- Headings: the two things compared. Each column is 296 wide; a heading holds about 28 characters. -->
+  <g font-size="16" font-weight="700" text-anchor="middle" fill="#1a1a1a" stroke-width="2">
+    <rect x="16" y="16" width="296" height="40" rx="10" fill="#e57373" stroke="#c62828"/><text x="164" y="42">THING A</text>
+    <rect x="328" y="16" width="296" height="40" rx="10" fill="#64b5f6" stroke="#1565c0"/><text x="476" y="42">THING B</text>
+  </g>
+
+  <!-- Rows: 32 high, 40 apart. Row i (from 0) has its boxes at y = 68 + 40i and its labels at y = 89 + 40i. A row holds about 36 characters. -->
+  <!-- When the count changes, set the height to 68 + 40n + 8 in both viewBox and height. Rows take the light version of their heading's colour. -->
+  <g font-size="13.5" text-anchor="middle" fill="#1a1a1a" stroke-width="2">
+    <rect x="16" y="68" width="296" height="32" rx="8" fill="#ef9a9a" stroke="#e57373"/><text x="164" y="89">POINT 1 FOR A</text>
+    <rect x="328" y="68" width="296" height="32" rx="8" fill="#90caf9" stroke="#64b5f6"/><text x="476" y="89">POINT 1 FOR B</text>
+
+    <rect x="16" y="108" width="296" height="32" rx="8" fill="#ef9a9a" stroke="#e57373"/><text x="164" y="129">POINT 2 FOR A</text>
+    <rect x="328" y="108" width="296" height="32" rx="8" fill="#90caf9" stroke="#64b5f6"/><text x="476" y="129">POINT 2 FOR B</text>
+
+    <rect x="16" y="148" width="296" height="32" rx="8" fill="#ef9a9a" stroke="#e57373"/><text x="164" y="169">POINT 3 FOR A</text>
+    <rect x="328" y="148" width="296" height="32" rx="8" fill="#90caf9" stroke="#64b5f6"/><text x="476" y="169">POINT 3 FOR B</text>
+
+    <rect x="16" y="188" width="296" height="32" rx="8" fill="#ef9a9a" stroke="#e57373"/><text x="164" y="209">POINT 4 FOR A</text>
+    <rect x="328" y="188" width="296" height="32" rx="8" fill="#90caf9" stroke="#64b5f6"/><text x="476" y="209">POINT 4 FOR B</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+Operating Systems, Lecture 4: Threads
+
+1. What a thread is
+A thread is the basic unit of CPU use inside a process. Each thread has its own thread ID, program counter, register set and stack. The threads of one process share its code section, data section and open files.
+
+2. Why use threads
+- Responsiveness: one thread can keep the user interface working while another waits.
+- Resource sharing: threads share the memory and resources of their process by default.
+- Economy: creating a thread and switching between threads costs less than doing the same for processes.
+- Scalability: on a multicore machine, threads of one process can run on different cores.
+
+3. Concurrency and parallelism
+Concurrency means more than one task is making progress. On a single core this happens by interleaving. Parallelism means tasks run at the same instant on different cores. A system can be concurrent without being parallel.
+
+4. Amdahl's law
+speedup <= 1 / (S + (1 - S) / N)
+S is the fraction of the program that must run serially, N is the number of cores.
+Example: S = 0.25 and N = 2 gives 1 / (0.25 + 0.375) = 1.6.
+As N grows without limit, the speedup approaches 1 / S.
+
+5. User threads and kernel threads
+User threads are managed by a thread library without kernel support. Kernel threads are managed by the operating system.
+- Many-to-one: many user threads map to one kernel thread. One blocking system call blocks every thread, and threads cannot run in parallel on several cores.
+- One-to-one: each user thread maps to its own kernel thread (Linux, Windows). More parallelism, but many kernel threads can burden the system.
+- Many-to-many: many user threads are multiplexed onto a smaller or equal number of kernel threads.
+
+6. Thread libraries
+POSIX Pthreads, Windows threads and Java threads.

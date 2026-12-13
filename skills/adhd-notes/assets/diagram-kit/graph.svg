@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" width="640" height="308" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Simple graph: one line through labelled points on x and y axes. Every point, tick and number comes from the worked example on the page and is checked against it. -->
+  <!-- Scale: the origin is at 72,248. A value pair (a, b) sits at x = 72 + 100a, y = 248 - 48b, because the last tick is 5 across and 4 up. -->
+  <!-- For other ranges, pick the last tick on each axis at or above the largest value, then use 500 / (last tick across) per unit across and 192 / (last tick up) per unit up. -->
+
+  <!-- Axes, each ending in an arrowhead. -->
+  <g stroke="#757575" stroke-width="2" fill="#757575">
+    <line x1="72" y1="248" x2="72" y2="36"/><polygon points="67,36 72,28 77,36"/>
+    <line x1="72" y1="248" x2="608" y2="248"/><polygon points="608,243 616,248 608,253"/>
+  </g>
+
+  <!-- Ticks: one per whole unit on each axis, with its value as the label. Recompute them with the scale. -->
+  <g stroke="#757575" stroke-width="1.5">
+    <line x1="172" y1="248" x2="172" y2="254"/>
+    <line x1="272" y1="248" x2="272" y2="254"/>
+    <line x1="372" y1="248" x2="372" y2="254"/>
+    <line x1="472" y1="248" x2="472" y2="254"/>
+    <line x1="572" y1="248" x2="572" y2="254"/>
+    <line x1="66" y1="200" x2="72" y2="200"/>
+    <line x1="66" y1="152" x2="72" y2="152"/>
+    <line x1="66" y1="104" x2="72" y2="104"/>
+    <line x1="66" y1="56" x2="72" y2="56"/>
+  </g>
+  <g fill="#757575" font-size="13.5" font-weight="600">
+    <g text-anchor="middle">
+      <text x="172" y="270">1</text>
+      <text x="272" y="270">2</text>
+      <text x="372" y="270">3</text>
+      <text x="472" y="270">4</text>
+      <text x="572" y="270">5</text>
+    </g>
+    <g text-anchor="end">
+      <text x="60" y="270">0</text>
+      <text x="60" y="205">1</text>
+      <text x="60" y="157">2</text>
+      <text x="60" y="109">3</text>
+      <text x="60" y="61">4</text>
+    </g>
+  </g>
+
+  <!-- Axis names, each with its unit: the y axis name beside the top arrowhead, the x axis name under the right end. -->
+  <g fill="#757575" font-size="15" font-weight="700">
+    <text x="84" y="33">Y AXIS (UNIT)</text>
+    <text x="616" y="294" text-anchor="end">X AXIS (UNIT)</text>
+  </g>
+
+  <!-- The plotted line: the points in order of x, in the accent blue of the labels so it shows on light and dark pages. -->
+  <!-- Add or remove a point in three places: here, as a circle, and as a label. -->
+  <polyline points="172,200 272,104 372,104 472,56" fill="none" stroke="#1e88e5" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#64b5f6" stroke="#1565c0" stroke-width="2">
+    <circle cx="172" cy="200" r="5"/>
+    <circle cx="272" cy="104" r="5"/>
+    <circle cx="372" cy="104" r="5"/>
+    <circle cx="472" cy="56" r="5"/>
+  </g>
+
+  <!-- Point labels: up and to the left of the point, right-aligned at x - 10 with the baseline at y - 10. -->
+  <!-- Where the line comes down into a point from the left, put its label up and to the right instead, left-aligned at x + 10. -->
+  <g fill="#1e88e5" font-size="13.5" font-weight="700" text-anchor="end">
+    <text x="162" y="190">A (1, 1)</text>
+    <text x="262" y="94">B (2, 3)</text>
+    <text x="362" y="94">C (3, 3)</text>
+    <text x="462" y="46">D (4, 4)</text>
+  </g>
+</svg>

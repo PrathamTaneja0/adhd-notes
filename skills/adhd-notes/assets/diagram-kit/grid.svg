@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" width="640" height="268" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Two-by-two grid: two yes-or-no questions crossed, such as a confusion matrix or an urgent and important matrix. -->
+  <!-- Labels replace the capitals; every label is also in the page text or a table. -->
+
+  <!-- Axis names: what the columns split on (centred over the grid) and what the rows split on (right-aligned over the row labels). -->
+  <g fill="#757575" font-size="15" font-weight="700">
+    <text x="400" y="24" text-anchor="middle">X AXIS</text>
+    <text x="160" y="52" text-anchor="end">Y AXIS</text>
+  </g>
+
+  <!-- Axis values: one label centred over each column, one right-aligned beside each row. About 14 characters each. -->
+  <g fill="#757575" font-size="13.5" font-weight="600">
+    <text x="286" y="52" text-anchor="middle">COLUMN 1</text>
+    <text x="514" y="52" text-anchor="middle">COLUMN 2</text>
+    <text x="160" y="117" text-anchor="end">ROW 1</text>
+    <text x="160" y="213" text-anchor="end">ROW 2</text>
+  </g>
+
+  <!-- Cells: 220 wide, 88 high, 8 apart. Each holds a bold name and a detail line, about 20 characters each. -->
+  <!-- Without detail lines, delete them and move the names down to the row label lines, y 117 and 213. -->
+  <!-- Colour by meaning when the grid has one (green for the best cell, red for the worst); otherwise this order. -->
+  <g text-anchor="middle" fill="#1a1a1a" stroke-width="2">
+    <rect x="176" y="68" width="220" height="88" rx="10" fill="#81c784" stroke="#2e7d32"/>
+    <text x="286" y="109" font-size="14.5" font-weight="700">CELL 1</text><text x="286" y="128" font-size="13.5">DETAIL 1</text>
+
+    <rect x="404" y="68" width="220" height="88" rx="10" fill="#ffd54f" stroke="#f9a825"/>
+    <text x="514" y="109" font-size="14.5" font-weight="700">CELL 2</text><text x="514" y="128" font-size="13.5">DETAIL 2</text>
+
+    <rect x="176" y="164" width="220" height="88" rx="10" fill="#64b5f6" stroke="#1565c0"/>
+    <text x="286" y="205" font-size="14.5" font-weight="700">CELL 3</text><text x="286" y="224" font-size="13.5">DETAIL 3</text>
+
+    <rect x="404" y="164" width="220" height="88" rx="10" fill="#e57373" stroke="#c62828"/>
+    <text x="514" y="205" font-size="14.5" font-weight="700">CELL 4</text><text x="514" y="224" font-size="13.5">DETAIL 4</text>
+  </g>
+</svg>

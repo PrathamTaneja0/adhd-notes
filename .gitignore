@@ -1,0 +1,7 @@
+evals/out/
+evals/private/
+__pycache__/
+docs/superpowers/specs/approved-pictures/
+dist/
+.superpowers/
+.pytest_cache/

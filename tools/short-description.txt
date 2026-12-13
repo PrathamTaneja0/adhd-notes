@@ -1,0 +1,1 @@
+Writes ADHD-friendly university exam notes into Notion, with pictures, formulas, quizzes and a cheat sheet, and updates them later. Use when a student asks for exam or study notes in Notion.

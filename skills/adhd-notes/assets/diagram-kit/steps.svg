@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" width="640" height="112" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Steps left to right: a process in order. Labels replace the capitals; every label is also in the page text. -->
+
+  <!-- Arrows: one per gap between two boxes. Gap i (from 0) has its line from x 142 + 162i to 164 + 162i and its head from 164 + 162i to 172 + 162i. -->
+  <g stroke="#757575" stroke-width="2" fill="#757575">
+    <line x1="142" y1="44" x2="164" y2="44"/><polygon points="164,39 172,44 164,49"/>
+    <line x1="304" y1="44" x2="326" y2="44"/><polygon points="326,39 334,44 326,49"/>
+    <line x1="466" y1="44" x2="488" y2="44"/><polygon points="488,39 496,44 488,49"/>
+  </g>
+
+  <!-- Boxes: one per step, 122 wide, 40 apart, box i (from 0) at x = 16 + 162i, label centred at x = 77 + 162i. -->
+  <!-- For n steps: width w = (608 - 40(n - 1)) / n and box i at x = 16 + (w + 40)i; then move the arrows into the new gaps. Five steps at most on one row. -->
+  <!-- A 122-wide box holds about 12 characters. A longer label goes on two lines, baselines y 40 and 58. -->
+  <!-- One colour per step, in this order: red, blue, green, yellow, purple. -->
+  <g font-size="14.5" font-weight="700" text-anchor="middle" fill="#1a1a1a" stroke-width="2">
+    <rect x="16" y="16" width="122" height="56" rx="10" fill="#e57373" stroke="#c62828"/><text x="77" y="49">STEP 1</text>
+    <rect x="178" y="16" width="122" height="56" rx="10" fill="#64b5f6" stroke="#1565c0"/><text x="239" y="49">STEP 2</text>
+    <rect x="340" y="16" width="122" height="56" rx="10" fill="#81c784" stroke="#2e7d32"/><text x="401" y="49">STEP 3</text>
+    <rect x="502" y="16" width="122" height="56" rx="10" fill="#ffd54f" stroke="#f9a825"/><text x="563" y="49">STEP 4</text>
+  </g>
+
+  <!-- Notes under the boxes (optional): what each step gives or needs, centred under its box. Without notes, delete this group and set the height to 88 in both viewBox and height. -->
+  <g fill="#757575" font-size="13.5" text-anchor="middle">
+    <text x="77" y="96">NOTE 1</text>
+    <text x="239" y="96">NOTE 2</text>
+    <text x="401" y="96">NOTE 3</text>
+    <text x="563" y="96">NOTE 4</text>
+  </g>
+</svg>

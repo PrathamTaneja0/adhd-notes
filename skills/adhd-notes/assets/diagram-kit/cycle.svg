@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" width="640" height="338" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Cycle: stages that repeat, clockwise from the top. Labels replace the capitals; every label is also in the page text. -->
+
+  <!-- The circle runs behind the boxes, so it comes first. Centre 320,170, radius 130. -->
+  <circle cx="320" cy="170" r="130" fill="none" stroke="#757575" stroke-width="2"/>
+
+  <!-- Arrowheads: the same triangle, drawn at the top of the circle pointing clockwise, turned around the centre. -->
+  <!-- With n stages, arrowhead k (from 0) turns by 360(k + 0.5) / n degrees, which puts it halfway between two stages. -->
+  <g fill="#757575" stroke="#757575" stroke-width="2">
+    <polygon points="316,35 324,40 316,45" transform="rotate(45 320 170)"/>
+    <polygon points="316,35 324,40 316,45" transform="rotate(135 320 170)"/>
+    <polygon points="316,35 324,40 316,45" transform="rotate(225 320 170)"/>
+    <polygon points="316,35 324,40 316,45" transform="rotate(315 320 170)"/>
+  </g>
+
+  <!-- Stages: boxes 140 wide and 44 high, centred on the circle. With n stages, stage k (from 0) is centred at -->
+  <!-- x = 320 + 130 sin(360k / n), y = 170 - 130 cos(360k / n); its box starts 70 left and 22 up from there, its label baseline is 5 below. -->
+  <!-- A 140-wide box holds about 14 characters. Up to five stages fit; check that no two boxes touch and no arrowhead sits under or against a box. -->
+  <!-- One colour per stage, in this order: red, blue, green, yellow, purple. -->
+  <g font-size="14.5" font-weight="700" text-anchor="middle" fill="#1a1a1a" stroke-width="2">
+    <rect x="250" y="18" width="140" height="44" rx="10" fill="#e57373" stroke="#c62828"/><text x="320" y="45">STAGE 1</text>
+    <rect x="380" y="148" width="140" height="44" rx="10" fill="#64b5f6" stroke="#1565c0"/><text x="450" y="175">STAGE 2</text>
+    <rect x="250" y="278" width="140" height="44" rx="10" fill="#81c784" stroke="#2e7d32"/><text x="320" y="305">STAGE 3</text>
+    <rect x="120" y="148" width="140" height="44" rx="10" fill="#ffd54f" stroke="#f9a825"/><text x="190" y="175">STAGE 4</text>
+  </g>
+
+  <!-- Name of the cycle in the middle (optional, about 10 characters). Delete it when the caption already names the cycle. -->
+  <text x="320" y="175" text-anchor="middle" fill="#757575" font-size="15" font-weight="700">CYCLE</text>
+</svg>

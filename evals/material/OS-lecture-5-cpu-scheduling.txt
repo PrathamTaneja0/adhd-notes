@@ -1,0 +1,23 @@
+Operating Systems, Lecture 5: CPU Scheduling
+
+1. Basics
+A process alternates between CPU bursts and I/O bursts. When the CPU is idle, the CPU scheduler picks a process from the ready queue. Non-preemptive scheduling lets a process keep the CPU until it ends or waits; preemptive scheduling can take the CPU away.
+
+2. Criteria
+- CPU utilisation and throughput (processes finished per unit time): higher is better.
+- Turnaround time = completion time - arrival time.
+- Waiting time = turnaround time - burst time (time spent in the ready queue).
+- Response time: from submission to the first response.
+
+3. First-come, first-served (FCFS)
+Processes run in arrival order. Example: P1 = 24 ms, P2 = 3 ms, P3 = 3 ms, all arriving at time 0 in that order. Waiting times 0, 24 and 27, average 17 ms. In the order P2, P3, P1 the waits are 6, 0 and 3, average 3 ms. Short processes stuck behind a long one is the convoy effect.
+
+4. Shortest-job-first (SJF)
+Runs the process with the shortest next CPU burst. It gives the minimum average waiting time for a given set of processes. The preemptive version is shortest-remaining-time-first (SRTF). The next burst is predicted with an exponential average:
+tau(n+1) = alpha * t(n) + (1 - alpha) * tau(n), with 0 <= alpha <= 1.
+
+5. Priority scheduling
+Each process has a priority; the CPU goes to the highest priority. Low-priority processes can wait forever (starvation). Aging fixes this by raising a process's priority the longer it waits.
+
+6. Round robin (RR)
+Each process gets a time quantum q, then goes to the back of the ready queue. If q is very large, RR behaves like FCFS. If q is too small, context switches eat the CPU time. Rule of thumb: about 80% of CPU bursts should be shorter than q.
