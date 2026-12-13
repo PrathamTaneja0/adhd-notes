@@ -61,6 +61,7 @@ It finds the agents you have, like Claude Code, Codex or Cursor. You need Node.j
   url = "https://mcp.notion.com/mcp"
   ```
 
+- **Pictures need file upload.** Ask your assistant "list your Notion tools". If none uploads a file, diagrams come out as code blocks (switch a block to Preview to see it drawn). Notion's own connector at `https://mcp.notion.com/mcp` can upload. In ChatGPT, the built-in Notion connector may not, so add that one as a custom connector instead.
 - You need to be a member of the Notion workspace, not a guest.
 
 </details>

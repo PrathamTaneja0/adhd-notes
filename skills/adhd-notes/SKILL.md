@@ -11,7 +11,7 @@ One study request in, finished exam notes out, written into the student's own No
 
 **The flow:** read the request, ask the start-up questions it leaves open in one message, read any material or link, write the pages, then reply with the links. To change notes that already exist, follow "Updating notes" instead.
 
-**Tools.** Tool names differ between agents, so find each by what it does: create a Notion page, upload a file, read a Notion page, add to or change part of a Notion page, search the Notion workspace, search the web, open a web page. If no tool can create Notion pages, tell the student this skill needs Notion connected to their assistant, and stop.
+**Tools.** Tool names differ between agents, so find each by what it does: create a Notion page, upload a file, read a Notion page, add to or change part of a Notion page, search the Notion workspace, search the web, open a web page. If no tool can create Notion pages, tell the student this skill needs Notion connected to their assistant, and stop. Look at your tool list for an upload tool before you draw anything. If there is none, say so in your closing reply: the diagrams are code blocks, the student can switch each to Preview, and a Notion connector that can upload files (Notion's own, at https://mcp.notion.com/mcp) gives real pictures.
 
 ## Start-up questions
 
