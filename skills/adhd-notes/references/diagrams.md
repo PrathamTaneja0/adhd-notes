@@ -6,7 +6,7 @@ How to draw the pictures on a notes page: when to draw one, the look, the kit of
 
 - **One mind map per unit page**, under the heading "🗺️ The whole unit on one screen": the whole unit as a tree, with the topics as its leaves.
 - **Inside a topic**, a picture wherever it explains a process, structure, comparison, timeline, cycle or graph (part 5 of the running order in page-style.md).
-- **Picture first.** When the topic's core idea is a shape, its main picture sits beside the opening, not under it (see "Picture first" in page-style.md).
+- **Picture first.** When the topic's core idea is a shape, its main picture sits beside the opening, not under it, if it is about as tall as wide; a wide flat one goes under the opening text (see "Picture first" in page-style.md).
 - **Never a picture that only decorates.** When a picture would add nothing the text and tables do not already say, leave it out.
 
 ## The look
@@ -60,7 +60,7 @@ The patterns are in `assets/diagram-kit/`. Each is a finished picture with place
 
 ## Moving pictures
 
-Most pictures stay still. When motion is the idea itself, such as a cycle going round, a queue moving or a message travelling, the picture may move: one slow moving element, at most 5 rounds, then it stops, and the picture still reads right once it has. Use only SVG's own `animate`, `animateMotion` or `animateTransform`, never CSS or script, and never a repeat that does not end. Never two moving pictures in one topic.
+Most pictures stay still. When motion is the idea itself, such as a cycle going round, a queue moving or a message travelling, the picture should move, so give it that one dot rather than leaving it still: one slow moving element, at most 5 rounds, then it stops, and the picture still reads right once it has. Use only SVG's own `animate`, `animateMotion` or `animateTransform`, never CSS or script, and never a repeat that does not end. Never two moving pictures in one topic.
 
 The approved example is a dot travelling round a cycle. Draw it before the shapes it passes behind, and set `path` to the route it follows, such as the circle through a cycle's stages.
 
