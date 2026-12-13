@@ -6,6 +6,7 @@ How to draw the pictures on a notes page: when to draw one, the look, the kit of
 
 - **One mind map per unit page**, under the heading "🗺️ The whole unit on one screen": the whole unit as a tree, with the topics as its leaves.
 - **Inside a topic**, a picture wherever it explains a process, structure, comparison, timeline, cycle or graph (part 5 of the running order in page-style.md).
+- **Picture first.** When the topic's core idea is a shape, its main picture sits beside the opening, not under it (see "Picture first" in page-style.md).
 - **Never a picture that only decorates.** When a picture would add nothing the text and tables do not already say, leave it out.
 
 ## The look
@@ -55,7 +56,17 @@ The patterns are in `assets/diagram-kit/`. Each is a finished picture with place
 2. Replace every placeholder in capitals. Labels follow the language of the notes.
 3. **Accuracy rule.** Every label comes from the page text: every label and number in the picture also appears in the page text or a table. A picture built from numbers, such as a time chart or a graph, is derived from the worked example on the page and checked against it, bar by bar and point by point.
 4. After adding or removing an element, recompute what its comments name, and check that no label runs past its box and no two shapes overlap. A label that does not fit gets a wider box or a second line, never a font under 13.5.
-5. Remove every comment. The picture you upload holds shapes, lines and text only: no script, link, style block, embedded image or outside reference, and no address except the SVG namespace on its first line.
+5. Remove every comment. The picture you upload holds shapes, lines and text only, plus the `animate`, `animateMotion` or `animateTransform` of a moving picture: no script, link, style block, embedded image or outside reference, and no address except the SVG namespace on its first line.
+
+## Moving pictures
+
+Most pictures stay still. When motion is the idea itself, such as a cycle going round, a queue moving or a message travelling, the picture may move: one slow moving element, at most 5 rounds, then it stops, and the picture still reads right once it has. Use only SVG's own `animate`, `animateMotion` or `animateTransform`, never CSS or script, and never a repeat that does not end. Never two moving pictures in one topic.
+
+The approved example is a dot travelling round a cycle. Draw it before the shapes it passes behind, and set `path` to the route it follows, such as the circle through a cycle's stages.
+
+```text
+<circle r="8" fill="#ffb74d" stroke="#ef6c00" stroke-width="2"><animateMotion dur="8s" repeatCount="4" fill="freeze" path="..."/></circle>
+```
 
 ## Putting a picture on the page
 
@@ -66,12 +77,12 @@ The patterns are in `assets/diagram-kit/`. Each is a finished picture with place
 <image source="IMAGE_SOURCE">Who runs when, time slice 2</image>
 ```
 
-3. The image line stands alone under the text it explains, with a blank line above and below, and its caption in the language of the notes (see "Picture with a caption" in page-style.md).
+3. The image line stands alone under the text it explains, with a blank line above and below, and its caption in the language of the notes (see "Picture with a caption" in page-style.md). For picture first, it goes in the right column instead (see "Picture beside the opening" in page-style.md).
 4. Read back, the picture has a new source. Keep it exactly as read in any later update.
 
 ## Without an upload tool
 
-When the connector has no tool for uploading an attachment, draw the diagram as a mermaid flowchart in a code block. Put one plain line above it telling the student they can switch the block to Preview to see it drawn. Draw a mind map as a left-to-right flowchart tree, never as the mermaid mindmap type. The accuracy rule and the language rule hold here too.
+When the connector has no tool for uploading an attachment, draw the diagram as a mermaid flowchart in a code block. Put one plain line above it telling the student they can switch the block to Preview to see it drawn. Draw a mind map as a left-to-right flowchart tree, never as the mermaid mindmap type. The accuracy rule and the language rule hold here too. There are no opening columns and nothing moves: every code block sits under the text it explains.
 
 ````text
 Switch the block below to Preview to see the diagram.

@@ -1,10 +1,11 @@
 # Page style
 
-The look of every notes page, the running order of a topic, and the Notion markup that produces both. The approved page is `assets/sample-page.md`: when unsure, do what it does.
+The look of every notes page, the running order of a topic, and the Notion markup that produces both. The approved page is `assets/sample-page.md`: when unsure, do what it does. It predates picture first (see "The look"), so all its pictures sit under their text.
 
 ## Contents
 
 - The look
+- Page settings
 - How a page opens
 - Running order of a topic
 - Priorities
@@ -28,9 +29,28 @@ The look of every notes page, the running order of a topic, and the Notion marku
 - **No checklists**, no to-do boxes, and no wording about ticking things off.
 - **A divider** between topics.
 - **Tables** are plain: no colour on any cell, row or column.
-- **Pictures** sit on their own line under the text they explain, with a caption.
+- **Pictures** sit on their own line under the text they explain, with a caption, apart from picture first.
+- **Picture first.** When a topic's core idea is a shape (a cycle, a graph, a structure, a process or a comparison), and only when, its main picture sits beside the opening: the TL;DR box, the story and the definition on the left, the picture on the right. The student sees the idea before reading the details. The topic's other pictures stay under their text. A topic whose idea is not a shape, such as a word list or a grammar rule, has no columns.
+- **Variety.** The running order never changes; the look does. Pages in a set differ in cover and icon, and topics differ in their kind of picture, in picture first, and now and then in a moving picture (diagrams.md). Variety comes from what fits each topic: never add a block, a colour or a movement just to look different.
 - **Code** goes in a code block with its language named.
 - **Any language.** The structural emojis, tags and attributes are the same in every language. The words beside them (labels such as "TL;DR", "Exam-ready definition", "Remember it" and "Exam alert", headings, captions) follow the language of the notes.
+
+## Page settings
+
+Set these in the call that creates the page. They are settings, not markup: if the connector has no setting for one, leave it out, and never put it on the page instead.
+
+- **Full width**, for every page.
+- **Icon:** a plain emoji that fits the page, such as 🔒 for deadlock, 🧬 for a genetics unit or 📋 for the cheat sheet, and never a structural emoji (see "Emojis and stickers"). A serious topic (voice.md, "Serious topics") gets a calm, plain icon, never a joke. The home page keeps its sticker icon.
+- **Cover:** one of these Notion gallery covers, and no other picture or address. Pages in one set get different covers while the list lasts.
+  - https://www.notion.so/images/page-cover/gradients_2.png
+  - https://www.notion.so/images/page-cover/gradients_3.png
+  - https://www.notion.so/images/page-cover/gradients_4.png
+  - https://www.notion.so/images/page-cover/gradients_5.png
+  - https://www.notion.so/images/page-cover/gradients_8.png
+  - https://www.notion.so/images/page-cover/solid_red.png
+  - https://www.notion.so/images/page-cover/solid_yellow.png
+  - https://www.notion.so/images/page-cover/solid_blue.png
+  - https://www.notion.so/images/page-cover/solid_beige.png
 
 ## How a page opens
 
@@ -69,7 +89,7 @@ Every topic, whatever its priority, gets these twelve parts in this order. A par
 2. **TL;DR box** (🧠, blue background): the whole topic in at most two sentences. A third sentence belongs in the details.
 3. **A story or analogy** from student life, ending in a pink punchline. It is plain by default; a funny one is rare, at most one per page. A must-know topic, or one whose idea is abstract, adds a second example as its own paragraph, opening with what the two share, with no pink. An exact topic (a formula, derivation, calculation, grammar rule, code syntax, date, named list or word-for-word definition) has a short lead-in instead, with no story, joke or pink, and a serious topic has no joke or pink punchline. See "Stories, jokes and exact topics" and "Serious topics" in voice.md.
 4. **The exam-ready definition:** formal and precise, each key term bold and yellow.
-5. **A picture**, where the topic has a process, structure, comparison, timeline, cycle or graph. Never one that only decorates.
+5. **A picture**, where the topic has a process, structure, comparison, timeline, cycle or graph. Never one that only decorates. Picture first may set it beside parts 2 to 4 (see "The look").
 6. **The details**, as short lists or tables, under level-3 headings when there are sub-sections. Results in green.
 7. **A formula card**, where the topic has a formula: the equation, what each symbol means with its unit, one worked example with numbers, the result in green.
 8. **"💡 Remember it":** a mnemonic or memory line in pink. It rebuilds the content exactly or states the rule short with its condition, and is never only a joke.
@@ -202,10 +222,31 @@ The question is the toggle's title line; the answer follows a blank line. No col
 
 ### Picture with a caption
 
-`IMAGE_SOURCE` stands for the source the upload returned. The line stands alone, with a blank line above and below, under the text it explains.
+`IMAGE_SOURCE` stands for the source the upload returned. The line stands alone, with a blank line above and below, under the text it explains. For picture first, use the next pattern instead.
 
 ```text
 <image source="IMAGE_SOURCE">Water crossing the membrane toward lower water potential</image>
+```
+
+### Picture beside the opening
+
+For picture first (see "The look"): the opening in the wide left column, the picture with its caption in the right one. Keep both `ratio` values. Inside a column, blocks keep their usual forms, with a blank line between them.
+
+```text
+<columns>
+<column ratio="55">
+<callout icon="🧠" color="blue_bg">
+<b>TL;DR:</b> water moves through a partially permeable membrane toward the more concentrated solution, where the water potential is lower. It stops when the water potentials are equal.
+</callout>
+
+You salt cucumber slices and ten minutes later they sit in a puddle 🥒 The salty film outside has a lower water potential than the cells, so water leaves them through their membranes. <span color="pink">Water flows from more free water to less.</span>
+
+<b>Exam-ready definition:</b> <b><span color="yellow">Osmosis</span></b> is the net movement of water molecules from a region of higher <b><span color="yellow">water potential</span></b> to a region of lower water potential through a <b><span color="yellow">partially permeable membrane</span></b>.
+</column>
+<column ratio="45">
+<image source="IMAGE_SOURCE">Water crossing the membrane toward lower water potential</image>
+</column>
+</columns>
 ```
 
 ### Sticker beside one line

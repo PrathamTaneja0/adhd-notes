@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <g stroke="#757575" stroke-width="2" fill="#757575">
+    <line x1="212" y1="90" x2="405" y2="90"/>
+    <polygon points="405,84 415,90 405,96"/>
+    <line x1="470" y1="118" x2="470" y2="218"/>
+    <polygon points="464,218 470,228 476,218"/>
+    <line x1="428" y1="270" x2="235" y2="270"/>
+    <polygon points="235,264 225,270 235,276"/>
+    <line x1="170" y1="242" x2="170" y2="142"/>
+    <polygon points="164,142 170,132 176,142"/>
+  </g>
+  <g fill="#757575" font-size="14">
+    <text x="313" y="78" text-anchor="middle">waits for</text>
+    <text x="482" y="178">held by</text>
+    <text x="327" y="294" text-anchor="middle">waits for</text>
+    <text x="158" y="192" text-anchor="end">held by</text>
+  </g>
+  <text x="320" y="185" text-anchor="middle" fill="#757575" font-size="15" font-weight="700">Deadlock</text>
+  <circle r="8" fill="#ffb74d" stroke="#ef6c00" stroke-width="2">
+    <animateMotion dur="8s" repeatCount="4" fill="freeze" path="M170,90 L470,90 L470,270 L170,270 Z"/>
+  </circle>
+  <g font-size="16" font-weight="700" text-anchor="middle" fill="#1a1a1a" stroke-width="2">
+    <circle cx="170" cy="90" r="42" fill="#64b5f6" stroke="#1565c0"/><text x="170" y="96">P1</text>
+    <rect x="415" y="62" width="110" height="56" rx="10" fill="#ffd54f" stroke="#f9a825"/><text x="470" y="96">R2</text>
+    <circle cx="470" cy="270" r="42" fill="#e57373" stroke="#c62828"/><text x="470" y="276">P2</text>
+    <rect x="115" y="242" width="110" height="56" rx="10" fill="#81c784" stroke="#2e7d32"/><text x="170" y="276">R1</text>
+  </g>
+</svg>

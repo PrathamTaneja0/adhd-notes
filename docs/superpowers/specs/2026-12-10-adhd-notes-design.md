@@ -399,6 +399,16 @@ Each unit page opens with the index and then a mind map picture of the whole uni
 - **[call]** The go-public check scans every commit that will be public, not only the latest, for a 32-character hex page id in any form, as well as for Notion addresses, and leaves no folder out. `.superpowers/` is ignored at the root of the repo.
 - The review found that the humour research had been misread. The owner decided on 2026-12-13: "noone would look for the source in detail, leave it as it is, remove it, we'll treat it as a design choice." The humour rules of 2026-12-11 stay unchanged. The evidence file and the README now call them a design choice the owner prefers, and cite no humour research. The evidence file also gives Dudukovic 2015's result that testing gave students with ADHD no gain even over no practice, the timing condition of Zentall 1989, and the black-only session of Zentall and Kruczek 1988.
 
+**Changed on 2026-12-13: livelier pages (round 1).** After v1.0.0 the owner found the pages "boring with everything looking the same" and said "if i got a graph in the starting itself, it would have helped me visualize it." The owner also set the limit: "just the general idea and intelligence is what i want", so each new rule is a few lines of principle. The full design is `docs/superpowers/specs/2026-12-13-round-1-design.md`; where the two disagree, it wins. This block amends the pictures line of 8.4, the "When to draw" line of 8.7, and the address lines of the "Added on 2026-12-10" and "final review fixes" blocks above, and replaces call 7 of section 12.
+
+- Every page the skill creates is full width, with an icon and a cover from a fixed list of Notion gallery covers. Pages in one set get different covers while the list lasts. **[call]** The covers are the gallery gradients and solid colours that returned 200 on 2026-12-13, nine in all. **[call]** Notes pages, the cheat sheet and study tips get a plain emoji icon that fits the page, never a structural emoji, and a serious topic gets a calm, plain icon. **[call]** The home page gets full width and a cover too, and otherwise stays as simple as before; **[call]** it keeps the animated sticker icon the owner approved in v1. **[call]** A connector with no setting for one of the three leaves it out, and it never goes on the page as markup.
+- An address may also go on a page as a cover from the cover list. Nothing else in the safety rules is loosened.
+- Picture first: when a topic's core idea is a shape (a cycle, a graph, a structure, a process or a comparison), and only then, its main picture sits beside the opening, text on the left and picture on the right, **[call]** in columns of 55 to 45. **[call]** The left column holds the TL;DR box, the story and the definition, so the running order is unchanged. The topic's other pictures stay under their text. Without an upload tool there are no opening columns. This replaces call 7.
+- Moving pictures: when motion is the idea itself, one slow moving element, made with SVG's own `animate`, `animateMotion` or `animateTransform`. **[call]** It repeats at most 5 times, then freezes. Never CSS, script or an endless repeat, and never two moving pictures in one topic. Most pictures stay still. **[call]** The approved snippet lives in diagrams.md; the kit gains no moving pattern.
+- Variety: the running order never changes; covers, icons, kinds of picture, picture first and the odd moving picture vary with what fits each topic, never just to look different.
+- The approved sample page predates picture first and is unchanged. page-style.md says so.
+- **[call]** The round-1 design also remakes the README (its goal 6): an animated Noto emoji header, the animated deadlock picture under `docs/readme/`, and the per-agent install steps folded into `<details>` blocks. This overrides 8.14 for the README only.
+
 ### 8.16 Repository layout
 
 ```text
@@ -591,7 +601,7 @@ The owner should check these. Each is marked **[call]** above.
 4. One notes page per unit or chapter.
 5. A single small topic gets one page with a recap section and no home page, cheat sheet or tips page.
 6. Pages are private by default, or go under a page whose link the student provides.
-7. Pictures sit on their own line under the text, not in side-by-side columns.
+7. Pictures sit on their own line under the text, not in side-by-side columns. *(Replaced on 2026-12-13 by picture first: a topic whose core idea is a shape opens with its main picture beside the text. See calls 69 and 70 and the "livelier pages" block in 8.15.)*
 8. Exam-ready definitions use the language of the study material, or English.
 9. A diagram kit of ready SVG patterns.
 10. The order of evidence for deciding priority.
@@ -648,6 +658,16 @@ The owner should check these. Each is marked **[call]** above.
 61. The page linter reads inline code and a tag typed as text as text.
 62. The upload ZIP is built only from the skill files git tracks.
 63. The go-public check scans every commit for page ids and Notion addresses.
+64. Covers are Notion gallery gradients and solid colours only: the nine that returned 200 on 2026-12-13.
+65. Notes pages, the cheat sheet and study tips get a plain emoji icon, never a structural emoji, and a serious topic gets a calm, plain icon. Stickers otherwise stay as box icons and small extras.
+66. The home page gets full width and a cover too, and otherwise stays as simple as before.
+67. The home page keeps its animated sticker icon from v1, which the owner approved: the one page icon that is not a plain emoji (controller's ruling, 2026-12-13).
+68. A connector with no setting for full width, icon or cover leaves it out, and it never goes on the page as markup.
+69. Opening columns are 55 (text) to 45 (picture).
+70. In picture first, the left column holds the TL;DR box, the story and the definition, so the running order is unchanged.
+71. A moving picture repeats at most 5 times, then freezes.
+72. The moving-picture snippet lives in diagrams.md; the kit gains no moving pattern.
+73. README: the animated header uses a Noto animated emoji, the deadlock picture is committed under `docs/readme/`, and the per-agent install steps fold into `<details>` blocks.
 
 ## 13. Left to the builder
 
