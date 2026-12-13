@@ -199,7 +199,7 @@ class TestRound1Rules(unittest.TestCase):
         ("SKILL.md", "look these up rather than recall them"),
         ("SKILL.md", "that it is at the bottom of the list"),
         ("SKILL.md", "full width"),
-        ("references/page-style.md", "only when"),
+        ("references/page-style.md", "and only when, its main picture"),
         ("references/page-style.md", "calm, plain icon"),
         ("references/diagrams.md", "no opening columns"),
     ]

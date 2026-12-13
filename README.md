@@ -77,4 +77,4 @@ It asks up to three quick things first (voice, study material, exam date), and y
 
 🔬 **The science, honestly:** only self-quizzing was tested as a way of studying with students who have ADHD. Every rule is graded, with its sources, in [the evidence file](EVIDENCE.md).
 
-Not medical advice.
+Not medical advice. Stickers: [Noto Emoji](https://github.com/googlefonts/noto-emoji), CC BY 4.0.

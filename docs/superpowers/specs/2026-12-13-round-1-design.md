@@ -20,7 +20,7 @@ The owner also set a limit on how this is done: "you dont have to insert them as
 
 ## Goals
 
-1. **Page settings.** Every page the skill creates (home, unit, single topic, cheat sheet, study tips) is full width. It has an emoji icon that fits that page, and a cover from a fixed list of Notion's own gallery covers. Pages in one set get different covers.
+1. **Page settings.** Every page the skill creates (home, unit, single topic, cheat sheet, study tips) is full width, with a cover from a fixed list of Notion's own gallery covers. Pages in one set get different covers. Notes pages, the cheat sheet and study tips get a plain emoji icon that fits the page; the home page keeps its animated sticker icon from v1.
 2. **Picture first.** When a topic's core idea is a shape (a cycle, a graph, a structure, a process or a comparison), its main picture goes beside the opening explanation, in two columns: text on the left, picture on the right. The topic's other pictures stay under their text. This replaces call 7 of the main record ("Pictures sit on their own line under the text, not in side-by-side columns").
 3. **Moving pictures, now and then.** When motion is the idea itself, such as a cycle going round, a queue moving or a message travelling, the SVG picture can carry a simple animation:
    - one moving element;
@@ -74,8 +74,8 @@ The round fails, even if it technically works, if any of these happen:
 1. The opening columns are about 55 (text) to 45 (picture).
 2. An animation repeats at most 5 times, then freezes.
 3. Covers are Notion gallery gradients and solid colours only.
-4. Page icons are plain emojis, not animated stickers. Stickers stay as box icons and small extras.
-5. The home page gets an icon and a cover too, and otherwise stays as simple as before.
+4. Notes pages, the cheat sheet and study tips get a plain emoji icon, not an animated sticker. The home page keeps its animated sticker icon from v1, which the owner approved. Stickers otherwise stay as box icons and small extras.
+5. The home page gets full width and a cover too, and otherwise stays as simple as before.
 6. README: the animated header uses a Noto animated emoji. The deadlock picture is committed under `docs/readme/`, and the per-agent install steps fold into `<details>` blocks.
 
 ## Testing

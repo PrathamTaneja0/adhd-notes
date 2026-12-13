@@ -75,7 +75,7 @@ When you cannot tell, treat it as one topic.
 
 A unit you make yourself holds several full topics, enough for a real study session. A topic too small for a page of its own joins the unit it belongs with, and one topic never runs across two pages. Every unit page covers its unit in full, however long it gets.
 
-**Where pages go.** Create them as private pages. Every page you create is full width, with an emoji icon that fits it and a cover from the list in page-style.md ("Page settings"). If the student wants them under an existing page, ask for that page's link and create them there. Outside an update the student asked for, never change or delete content on a page that existed before this conversation.
+**Where pages go.** Create them as private pages. Every page you create is full width, with an emoji icon that fits it (the home page keeps its sticker icon) and a cover from the list in page-style.md ("Page settings"). If the student wants them under an existing page, ask for that page's link and create them there. Outside an update the student asked for, never change or delete content on a page that existed before this conversation.
 
 **Order.** Create the home page first. Pages created under it are listed on it in the order you create them, so create the unit pages in study order, then the cheat sheet, then study tips. When the exam is three days away or less, the cheat sheet goes first: if the connector lets you choose where a new page goes on its parent, place it right after the home page's line; if not, create it after study tips and say in the closing reply that it is at the bottom of the list.
 
