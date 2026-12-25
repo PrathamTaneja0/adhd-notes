@@ -212,10 +212,11 @@ class TestFullNotion(unittest.TestCase):
     def test_notes_are_finished_when_notion_is_full(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         create = skill.split("## What to create", 1)[1].split("\n## ", 1)[0]
-        for phrase in ("**When Notion is full.**", "in plain Markdown", "in the chat, in full", "do not stop and ask"):
+        for phrase in ("**When Notion is full**", "in plain Markdown with no HTML", "in the chat to study from, in full", "do not stop and ask"):
             self.assertIn(phrase, create)
         always = skill.split("## Rules that always apply", 1)[1].split("\n## ", 1)[0]
-        for phrase in ("which pages are saved", "only in the chat", "deleting pages frees no blocks", "student plan"):
+        for phrase in ("which pages are saved", "only in the chat", "even pasted or after deleting pages",
+                       "student plan, free for one-member workspaces", "replaces items 1 to 7"):
             self.assertIn(phrase, always)
 
 class TestRound1Look(unittest.TestCase):
@@ -289,10 +290,12 @@ class TestReadme(unittest.TestCase):
     def test_no_terminal_needed_to_start(self):
         self.assertIn("**Add > Add marketplace**", self.text)
         self.assertLess(self.text.index("**Add > Add marketplace**"), self.text.index("npx skills add"))
+        self.assertLess(self.text.index("for Claude"), self.text.index("docs/readme/page.png"))
+        self.assertIn("4. **Ask:**", self.text)
         self.assertNotIn("custom connector", self.text)  # free ChatGPT accounts cannot add one
 
     def test_says_what_free_notion_holds(self):
-        for phrase in ("5,000 blocks", "student plan", "18"):
+        for phrase in ("5,000 blocks", "student plan", "university email", "on a computer", "aged 18"):
             self.assertIn(phrase, self.text)
 
     def test_one_science_line(self):

@@ -3,7 +3,7 @@
   adhd-notes
 </h1>
 
-<p align="center"><b>Exam notes that don't feel like a wall of text, written straight into your Notion.</b><br>Free. <a href="#start">Start here</a>, no terminal needed.</p>
+<p align="center"><b>Exam notes that don't feel like a wall of text, written straight into your Notion.</b><br>A free add-on for Claude. <a href="#start">Start here</a>, no terminal needed.</p>
 
 ![A Notion page about deadlock. On the left, a short summary box, a story about two flatmates with one pan and one spatula, and the exam-ready definition. On the right, a drawing of the loop. Further down, a memory line, an exam alert, three quiz questions that open to show the answer, and a thumbs-up sticker.](docs/readme/page.png)
 
@@ -12,7 +12,7 @@
 ## What you get
 
 - 📚 **Every concept covered**, one page per unit, in short chunks, with a clickable index at the top.
-- 🧮 **Formulas that render**, 💡 memory tricks, and quiz and flashcard toggles to test yourself as you go.
+- 🧮 **Formulas that render**, 💡 memory tricks, and quiz toggles to test yourself as you go, plus flashcards in subjects full of terms.
 - 📋 **A last-night cheat sheet** with every formula, key term and rule in one place.
 - 🗣️ **Your language**, mixes like Hinglish included, as clean or as sweary as you like.
 - 🔁 **Notes that grow.** Later, ask it to add a topic or fix one part, and it updates the same notes.
@@ -22,13 +22,16 @@
 
 ## Start
 
-**On claude.ai or in the Claude desktop app** (for people aged 18 and over). Once it's added, it works in the phone app too:
+**On claude.ai in your browser, or in the Claude desktop app** (for people aged 18 and over):
 
-1. **Switch on code execution:** Settings > Capabilities > "Code execution and file creation" (or "Create and edit files"). Skills need it.
-2. **Add the skill:** open the [Plugins page](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, and paste `PrathamTaneja0/adhd-notes`. Then pick **ADHD Notes** and select **Add**.
+1. **Check one switch:** in [Settings > Capabilities](https://claude.ai/settings/capabilities), "Code execution and file creation" (or "Create and edit files") should be on. It usually is.
+2. **Add the skill:** open the [Plugins page](https://claude.ai/customize/plugins), choose **Add > Add marketplace** (then **Add from a repository**, if Claude asks), and paste `PrathamTaneja0/adhd-notes`. Then pick **ADHD Notes** and select **Add**.
 3. **Connect Notion:** sign in when Claude asks. If it doesn't ask, open the plugin and connect Notion under **Connectors**.
+4. **Ask:** start a new chat, on your phone too if you like, and [say what you need](#use-it).
 
-**In Claude Code, Codex, Cursor and other agents:** run this (it needs Node.js 22.20 or later), then connect Notion.
+**In Claude Code:** type `/plugin install adhd-notes --marketplace PrathamTaneja0/adhd-notes`, then `/mcp` to sign in to Notion.
+
+**In Codex, Cursor and other agents:** run this (it needs Node.js 22.20 or later), then connect Notion.
 
 ```sh
 npx skills add PrathamTaneja0/adhd-notes
@@ -39,21 +42,20 @@ Stuck? [Tell me where](https://github.com/PrathamTaneja0/adhd-notes/issues).
 <details>
 <summary>No "Add marketplace" in your menu?</summary>
 
-Get `adhd-notes.zip` from the [latest release](https://github.com/PrathamTaneja0/adhd-notes/releases/latest) and choose **Add > Upload skill** (or **Upload plugin**). Then find Notion among your connectors and sign in. On a Team or Enterprise plan, an owner may have to allow this first.
+Get `adhd-notes.zip` from the [latest release](https://github.com/PrathamTaneja0/adhd-notes/releases/latest) and choose **Add > Upload skill** (or **Upload plugin**), and turn the skill on if it's off. Then find Notion on the [connectors page](https://claude.ai/customize/connectors) and connect it. On a Team or Enterprise plan, an owner may have to allow this first.
 
 </details>
 
 <details>
 <summary>Connecting Notion in other agents</summary>
 
-- **Claude Code:** `/plugin install adhd-notes --marketplace PrathamTaneja0/adhd-notes` brings the skill and Notion together. Then type `/mcp` and sign in.
 - **Codex:** run `codex mcp add notion --url https://mcp.notion.com/mcp`, then `codex mcp login notion`.
 - **Others:** look for Notion among the connectors, or add `https://mcp.notion.com/mcp`, Notion's own. With one that can't upload files, pictures come out as code blocks.
 - You need to be a member of the Notion workspace, not a guest.
 
 </details>
 
-**Notion's free plan can fill up.** A new free workspace with just you in it holds 5,000 blocks for good, roughly 10 to 15 units of notes, and deleting pages frees none. **Notion's student plan is free**, with no limit, if it recognises your university email: Settings > Upgrade plan > Get free education plan. If you do run out, you get the rest of your notes in the chat.
+**Notion's free plan can fill up.** A free workspace made since 23 November 2026, with just you in it, holds 5,000 blocks for good: roughly 10 to 15 units of notes, and deleting pages frees none. **Notion's student plan is free**, with no block limit, if the workspace is only yours and you sign in with a university email Notion recognises. In Notion, on a computer: Settings > Upgrade plan > Get free education plan. If you do run out, you get the rest of your notes in the chat.
 
 ## Use it
 
