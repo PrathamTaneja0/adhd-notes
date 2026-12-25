@@ -123,7 +123,7 @@ Use this when the student asks to add to or change notes that already exist.
 
 1. **Read the connector's own formatting guide first.** Notion's connector offers its guide to Notion-flavoured markdown as a document to read. Use only syntax it documents.
 2. **List every concept in scope before writing:** everything in the student's material for the units asked, or the standard content of the topic. With no material, build the list from the section headings and key-term list of a standard textbook chapter on the topic. With a web tool, look these up rather than recall them. For each concept, include the standard kinds of exam question it is used in, such as a projectile launched from a height. Every concept on the list gets a full topic or a full place inside one. Before replying, check that each one made it onto a page.
-3. **Write each page** from the references below, read for the situation in hand.
+3. **Write each page** from the references. "Reference files" at the end says which to read for what.
 4. **If a page is too long for one call**, create it with its first topics, then add the rest at the end of the page, in order.
 5. **Check before replying.** Read each page back once it is written, and go through it with this list. Fix what you find: you may correct lines you wrote in this conversation.
    - **Facts.** Recompute every worked example and every number. Check every definition, criterion, threshold, date and grammar form you are not sure of, on the web when you have a web tool, and check hardest the claims one counter-example breaks, such as "only", "all", "always", "never" and "no plural". With a web tool, settle a doubt instead of passing it on: tell the student only what you could not settle.
@@ -135,16 +135,6 @@ Use this when the student asks to add to or change notes that already exist.
    - **Coverage.** Every concept on the list from step 2 has its full place, with its standard kinds of exam question.
    - **The 📝 line** names only what you actually used: "checked on the web" only when you looked up that page's facts.
    - **The reply.** Every count in it matches the pages.
-
-What to read, by situation:
-
-- Any page: [references/page-style.md](references/page-style.md) for the look, the running order and the markup, and [assets/sample-page.md](assets/sample-page.md), the approved page.
-- Any text: [references/voice.md](references/voice.md) for the voice, stories and jokes, serious topics, the swearing levels and exam-ready definitions.
-- Any picture: [references/diagrams.md](references/diagrams.md) for when to draw, the look, the patterns in [assets/diagram-kit/](assets/diagram-kit/), and how to upload and place a picture.
-- Any maths or chemistry: [references/formulas.md](references/formulas.md) for the maths rules and the formula card.
-- The student's field: [references/subjects.md](references/subjects.md) for what changes in it.
-- Any sticker: [references/stickers.md](references/stickers.md) for the closed list of codes.
-- A cheat sheet, study tips page, flashcards or recap: [references/extras.md](references/extras.md).
 
 ## Safety boundaries
 

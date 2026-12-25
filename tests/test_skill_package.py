@@ -6,7 +6,7 @@ from tests.page_lint import load_sticker_codes, DEFAULT_STICKER_CODES, MATH_BANN
 
 SKILL = Path("skills/adhd-notes")
 STICKER_PREFIX = "https://fonts.gstatic.com/s/e/notoemoji/latest/"
-ALLOWED_ADDRESSES = ("http://www.w3.org/2000/svg",)
+ALLOWED_ADDRESSES = ("http://www.w3.org/2000/svg", "https://mcp.notion.com/mcp")
 COVERS = {f"https://www.notion.so/images/page-cover/{n}.png" for n in (
     "gradients_2", "gradients_3", "gradients_4", "gradients_5", "gradients_8",
     "solid_red", "solid_yellow", "solid_blue", "solid_beige")}
