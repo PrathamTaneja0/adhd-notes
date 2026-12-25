@@ -1,4 +1,4 @@
-import importlib.util, re, subprocess, tempfile, unicodedata, unittest, zipfile
+import importlib.util, json, re, subprocess, tempfile, unicodedata, unittest, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -6,7 +6,7 @@ from tests.page_lint import load_sticker_codes, DEFAULT_STICKER_CODES, MATH_BANN
 
 SKILL = Path("skills/adhd-notes")
 STICKER_PREFIX = "https://fonts.gstatic.com/s/e/notoemoji/latest/"
-ALLOWED_ADDRESSES = ("http://www.w3.org/2000/svg",)
+ALLOWED_ADDRESSES = ("http://www.w3.org/2000/svg", "https://mcp.notion.com/mcp")
 COVERS = {f"https://www.notion.so/images/page-cover/{n}.png" for n in (
     "gradients_2", "gradients_3", "gradients_4", "gradients_5", "gradients_8",
     "solid_red", "solid_yellow", "solid_blue", "solid_beige")}
@@ -208,6 +208,17 @@ class TestRound1Rules(unittest.TestCase):
         for rel, phrase in self.PINNED:
             self.assertIn(phrase, (SKILL / rel).read_text(encoding="utf-8"), rel)
 
+class TestFullNotion(unittest.TestCase):
+    def test_notes_are_finished_when_notion_is_full(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        create = skill.split("## What to create", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**When Notion is full**", "in plain Markdown with no HTML", "in the chat to study from, in full", "do not stop and ask"):
+            self.assertIn(phrase, create)
+        always = skill.split("## Rules that always apply", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("which pages are saved", "only in the chat", "even pasted or after deleting pages",
+                       "student plan, free for one-member workspaces", "replaces items 1 to 7"):
+            self.assertIn(phrase, always)
+
 class TestRound1Look(unittest.TestCase):
     def test_cover_list_is_exact(self):
         style = (SKILL / "references/page-style.md").read_text(encoding="utf-8")
@@ -271,6 +282,22 @@ class TestReadme(unittest.TestCase):
         self.assertIn("docs/readme/deadlock.svg", self.text)
         self.assertTrue(Path("docs/readme/deadlock.svg").exists())
 
+    def test_a_finished_page_comes_first(self):
+        self.assertIn("](docs/readme/page.png)", self.text)
+        self.assertTrue(Path("docs/readme/page.png").exists())
+        self.assertLess(self.text.index("docs/readme/page.png"), self.text.index("## What you get"))
+
+    def test_no_terminal_needed_to_start(self):
+        self.assertIn("**Add > Add marketplace**", self.text)
+        self.assertLess(self.text.index("**Add > Add marketplace**"), self.text.index("npx skills add"))
+        self.assertLess(self.text.index("for Claude"), self.text.index("docs/readme/page.png"))
+        self.assertIn("4. **Ask:**", self.text)
+        self.assertNotIn("custom connector", self.text)  # free ChatGPT accounts cannot add one
+
+    def test_says_what_free_notion_holds(self):
+        for phrase in ("5,000 blocks", "student plan", "university email", "on a computer", "aged 18"):
+            self.assertIn(phrase, self.text)
+
     def test_one_science_line(self):
         self.assertEqual(self.text.count("EVIDENCE.md"), 1)
 
@@ -281,6 +308,27 @@ class TestReadme(unittest.TestCase):
     def test_no_banned_claims(self):
         for phrase in ["dopamine", "proven for adhd", "visual learner", "bionic"]:
             self.assertNotIn(phrase, self.text.lower())
+
+class TestPlugin(unittest.TestCase):
+    def setUp(self):
+        self.raw = {f: Path(f).read_text(encoding="utf-8") for f in
+                    (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json")}
+        self.plugin, self.market, self.mcp = (json.loads(t) for t in self.raw.values())
+
+    def test_one_address_gives_the_skill_and_notion(self):
+        short = Path("tools/short-description.txt").read_text(encoding="utf-8").strip()
+        self.assertEqual((self.plugin["name"], self.plugin["description"]), (SKILL.name, short))
+        self.assertEqual([(p["name"], p["source"]) for p in self.market["plugins"]], [(SKILL.name, "./")])
+        self.assertEqual(self.mcp, {"mcpServers": {"notion": {"type": "http", "url": "https://mcp.notion.com/mcp"}}})
+
+    def test_no_version_to_forget(self):
+        # Without a version, an update reaches people on every push. With one, it only does when somebody raises it.
+        self.assertNotIn("version", self.plugin)
+        self.assertNotIn("version", self.market["plugins"][0])
+
+    def test_no_email_address(self):
+        for f, text in self.raw.items():
+            self.assertNotIn("@", text, f)
 
 def load_builder():
     spec = importlib.util.spec_from_file_location("build_upload_zip", "tools/build_upload_zip.py")
