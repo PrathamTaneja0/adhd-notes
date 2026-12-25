@@ -1,0 +1,8 @@
+{
+  "name": "adhd-notes",
+  "displayName": "ADHD Notes",
+  "description": "Writes ADHD-friendly university exam notes into Notion, with pictures, formulas, quizzes and a cheat sheet, and updates them later. Use when a student asks for exam or study notes in Notion.",
+  "author": { "name": "PrathamTaneja0" },
+  "repository": "https://github.com/PrathamTaneja0/adhd-notes",
+  "license": "MIT"
+}

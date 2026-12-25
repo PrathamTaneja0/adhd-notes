@@ -1,4 +1,4 @@
-import importlib.util, re, subprocess, tempfile, unicodedata, unittest, zipfile
+import importlib.util, json, re, subprocess, tempfile, unicodedata, unittest, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -281,6 +281,27 @@ class TestReadme(unittest.TestCase):
     def test_no_banned_claims(self):
         for phrase in ["dopamine", "proven for adhd", "visual learner", "bionic"]:
             self.assertNotIn(phrase, self.text.lower())
+
+class TestPlugin(unittest.TestCase):
+    def setUp(self):
+        self.raw = {f: Path(f).read_text(encoding="utf-8") for f in
+                    (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json")}
+        self.plugin, self.market, self.mcp = (json.loads(t) for t in self.raw.values())
+
+    def test_one_address_gives_the_skill_and_notion(self):
+        short = Path("tools/short-description.txt").read_text(encoding="utf-8").strip()
+        self.assertEqual((self.plugin["name"], self.plugin["description"]), (SKILL.name, short))
+        self.assertEqual([(p["name"], p["source"]) for p in self.market["plugins"]], [(SKILL.name, "./")])
+        self.assertEqual(self.mcp, {"mcpServers": {"notion": {"type": "http", "url": "https://mcp.notion.com/mcp"}}})
+
+    def test_no_version_to_forget(self):
+        # Without a version, an update reaches people on every push. With one, it only does when somebody raises it.
+        self.assertNotIn("version", self.plugin)
+        self.assertNotIn("version", self.market["plugins"][0])
+
+    def test_no_email_address(self):
+        for f, text in self.raw.items():
+            self.assertNotIn("@", text, f)
 
 def load_builder():
     spec = importlib.util.spec_from_file_location("build_upload_zip", "tools/build_upload_zip.py")

@@ -1,0 +1,6 @@
+{
+  "name": "adhd-notes",
+  "description": "ADHD-friendly exam notes in Notion: the skill, with its Notion connection.",
+  "owner": { "name": "PrathamTaneja0" },
+  "plugins": [{ "name": "adhd-notes", "source": "./" }]
+}
