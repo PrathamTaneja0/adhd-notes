@@ -281,6 +281,20 @@ class TestReadme(unittest.TestCase):
         self.assertIn("docs/readme/deadlock.svg", self.text)
         self.assertTrue(Path("docs/readme/deadlock.svg").exists())
 
+    def test_a_finished_page_comes_first(self):
+        self.assertIn("](docs/readme/page.png)", self.text)
+        self.assertTrue(Path("docs/readme/page.png").exists())
+        self.assertLess(self.text.index("docs/readme/page.png"), self.text.index("## What you get"))
+
+    def test_no_terminal_needed_to_start(self):
+        self.assertIn("**Add > Add marketplace**", self.text)
+        self.assertLess(self.text.index("**Add > Add marketplace**"), self.text.index("npx skills add"))
+        self.assertNotIn("custom connector", self.text)  # free ChatGPT accounts cannot add one
+
+    def test_says_what_free_notion_holds(self):
+        for phrase in ("5,000 blocks", "student plan", "18"):
+            self.assertIn(phrase, self.text)
+
     def test_one_science_line(self):
         self.assertEqual(self.text.count("EVIDENCE.md"), 1)
 
