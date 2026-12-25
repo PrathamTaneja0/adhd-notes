@@ -208,6 +208,16 @@ class TestRound1Rules(unittest.TestCase):
         for rel, phrase in self.PINNED:
             self.assertIn(phrase, (SKILL / rel).read_text(encoding="utf-8"), rel)
 
+class TestFullNotion(unittest.TestCase):
+    def test_notes_are_finished_when_notion_is_full(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        create = skill.split("## What to create", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**When Notion is full.**", "in plain Markdown", "in the chat, in full", "do not stop and ask"):
+            self.assertIn(phrase, create)
+        always = skill.split("## Rules that always apply", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("which pages are saved", "only in the chat", "deleting pages frees no blocks", "student plan"):
+            self.assertIn(phrase, always)
+
 class TestRound1Look(unittest.TestCase):
     def test_cover_list_is_exact(self):
         style = (SKILL / "references/page-style.md").read_text(encoding="utf-8")
